@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"> <!-- supports all characters -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- mobile friendly -->
+  <title>LifeBalance</title>
+  <link rel="stylesheet" href="style.css"> <!-- connects the CSS file -->
+</head>
+<body>
+
+  <header>
+    <h1>🌿 LifeBalance</h1> <!-- app name -->
+    <p id="todayText"></p>  <!-- JS shows today's date here -->
+  </header>
+
+  <main>
+
+    <!-- LIFE SCORE CARD -->
+    <section class="card score-card">
+      <h2>Today's Life Score</h2>
+      <div class="score-circle"><span id="score">0</span>/100</div> <!-- big number -->
+      <p class="small">🔥 Streak: <span id="streak">0</span> day(s)</p>
+    </section>
+
+    <!-- HABITS -->
+    <section class="card">
+      <h2>Daily Habits</h2>
+      <form id="habitForm"> <!-- JS listens for submit -->
+        <input type="text" id="habitInput" placeholder="e.g. Walk 20 minutes" required>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="habitList"></ul> <!-- JS fills this list -->
+    </section>
+
+    <!-- WATER TRACKER -->
+    <section class="card">
+      <h2>Water Intake</h2>
+      <div class="water-row">
+        <button id="waterMinus" class="secondary">−</button>
+        <div id="waterText">0 / 8 glasses</div>
+        <button id="waterPlus">+</button>
+      </div>
+      <div class="bar"> <!-- grey bar -->
+        <div class="bar-fill" id="waterBar"></div> <!-- blue part, width set by JS -->
+      </div>
+    </section>
+
+    <!-- MOOD PICKER -->
+    <section class="card">
+      <h2>How do you feel today?</h2>
+      <div class="moods" id="moodBox"></div> <!-- JS creates mood buttons -->
+    </section>
+
+  </main>
+
+  <script src="script.js"></script> <!-- JS is last so the page loads first -->
+</body>
+</html>

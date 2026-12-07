@@ -1,0 +1,100 @@
+/* Reset: remove default spacing so we control the layout */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #11998e, #38ef7d); /* green gradient */
+  min-height: 100vh;               /* full screen height */
+  color: #333;
+}
+
+header { text-align: center; color: white; padding: 30px 10px 10px; }
+
+main {
+  max-width: 650px;                /* keeps content narrow and readable */
+  margin: 0 auto;                  /* centers it */
+  padding: 15px;
+}
+
+/* White box used by every section */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.card h2 { margin-bottom: 12px; color: #0b7a6e; }
+.small { font-size: 14px; color: #777; margin-top: 8px; }
+
+/* Life Score circle */
+.score-card { text-align: center; }
+.score-circle {
+  width: 130px; height: 130px;
+  margin: 10px auto;
+  border-radius: 50%;              /* makes it a circle */
+  border: 8px solid #38ef7d;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: bold; color: #0b7a6e;
+}
+.score-circle span { font-size: 40px; }
+
+/* Forms and inputs */
+form { display: flex; gap: 8px; }
+input {
+  flex: 1;                         /* input takes the remaining width */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #11998e;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #0b7a6e; }   /* color change on mouse over */
+button.secondary { background: #999; }
+
+/* Habit list */
+#habitList { list-style: none; margin-top: 12px; }
+#habitList li {
+  display: flex;
+  justify-content: space-between;  /* text left, delete button right */
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+#habitList li label { cursor: pointer; flex: 1; }
+#habitList li.done label { text-decoration: line-through; color: #aaa; } /* crossed out when done */
+.delete-btn { background: #e74c3c; padding: 5px 10px; font-size: 13px; }
+
+/* Water tracker */
+.water-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+#waterText { font-size: 20px; font-weight: bold; }
+.bar { background: #e0e0e0; height: 16px; border-radius: 10px; overflow: hidden; }
+.bar-fill {
+  height: 100%; width: 0%;         /* JS changes the width */
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  transition: width 0.4s;          /* smooth animation */
+}
+
+/* Mood buttons */
+.moods { display: flex; justify-content: space-around; }
+.mood-btn {
+  font-size: 34px;
+  background: #f1f1f1;
+  border-radius: 50%;
+  width: 60px; height: 60px;
+  padding: 0;
+}
+.mood-btn.selected { background: #ffe082; transform: scale(1.15); } /* highlighted choice */
+
+/* Small screens */
+@media (max-width: 500px) {
+  .mood-btn { width: 50px; height: 50px; font-size: 28px; }
+}
