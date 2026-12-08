@@ -5,9 +5,23 @@ const MOODS = ["😢", "😕", "😐", "🙂", "😄"];         // mood options
 // Shortcut so we don't type document.getElementById every time
 const $ = (id) => document.getElementById(id);
 
-// Today's date as text, like "2026-11-30"
+// Turn any Date into text like "2026-11-30" using the user's LOCAL time zone
+function dateText(d) {
+  const m = String(d.getMonth() + 1).padStart(2, "0");  // month is 0-11, so add 1
+  const day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+
+// Today's date as text
 function today() {
-  return new Date().toISOString().slice(0, 10);
+  return dateText(new Date());
+}
+
+// Yesterday's date as text
+function yesterday() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);   // go back one day
+  return dateText(d);
 }
 
 // ========== 2. DATA ==========
@@ -31,8 +45,7 @@ function save() {
 function checkNewDay() {
   if (state.date !== today()) {
     // If yesterday was not a good day, the streak breaks
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    if (state.lastGoodDay !== yesterday) state.streak = 0;
+    if (state.lastGoodDay !== yesterday()) state.streak = 0;
 
     state.date = today();
     state.water = 0;

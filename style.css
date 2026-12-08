@@ -8,7 +8,41 @@ body {
   color: #333;
 }
 
-header { text-align: center; color: white; padding: 30px 10px 10px; }
+html { scroll-behavior: smooth; }   /* smooth scrolling when the hero button is clicked */
+
+/* ===== HERO SECTION ===== */
+.hero {
+  text-align: center;
+  color: white;
+  min-height: 70vh;                /* tall welcome area */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;         /* center everything vertically */
+  padding: 40px 20px;
+}
+.hero-date { font-size: 14px; opacity: 0.9; margin-bottom: 8px; }
+.hero h1 { font-size: 48px; margin-bottom: 10px; }
+.hero-tagline { font-size: 24px; font-weight: normal; margin-bottom: 14px; }
+.hero-text { max-width: 480px; line-height: 1.6; margin-bottom: 24px; }
+
+/* Big call-to-action button (a link styled like a button) */
+.hero-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: white;
+  color: #0b7a6e;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.2s;
+}
+.hero-btn:hover { transform: translateY(-3px); }  /* lifts up on hover */
+
+/* Three small highlights under the button */
+.hero-features { display: flex; gap: 24px; margin-top: 30px; font-size: 18px; }
+.hero-features span { font-size: 14px; }
 
 main {
   max-width: 650px;                /* keeps content narrow and readable */
@@ -96,5 +130,7 @@ button.secondary { background: #999; }
 
 /* Small screens */
 @media (max-width: 500px) {
+  .hero h1 { font-size: 36px; }
+  .hero-tagline { font-size: 19px; }
   .mood-btn { width: 50px; height: 50px; font-size: 28px; }
 }

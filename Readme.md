@@ -1,8 +1,7 @@
 # 🌿 LifeBalance: A Daily Habit and Wellness Tracker
 
-**Author:** [BIBASH KUMAL]
-**Student ID:** [2610412550]
-**University ID:** [2620500]
+**Author:** [Your Full Name]
+**Student ID:** [Your Student ID]
 **Course:** Web Development (HTML, CSS, JavaScript)
 
 ---
@@ -13,6 +12,7 @@ LifeBalance is a single-page web application that helps people build a healthier
 
 ## ✨ Features
 
+- 🌟 **Hero section**: welcome area with a tagline and a button that scrolls to the tracker
 - ✅ **Habit checklist**: add, tick, untick and delete daily habits
 - 💧 **Water tracker**: + and − buttons with an animated progress bar (goal: 8 glasses)
 - 😊 **Mood picker**: choose how you feel using 5 emoji buttons
